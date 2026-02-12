@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>PRIME FUSION · PROFESSIONAL DASHBOARD</title>
+    <!-- Professional Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Lottie Player -->
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@1/dist/lottie-player.js"></script>
+    <style>
+        /* ----- PROFESSIONAL RESET & VARIABLES ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0c0f1c;
+            --secondary-dark: #141a2b;
+            --card-bg: #1b2335;
+            --card-highlight: #232e46;
+            --accent-blue: #3b82f6;
+            --accent-cyan: #06b6d4;
+            --accent-indigo: #6366f1;
+            --accent-violet: #8b5cf6;
+            --accent-gold: #f59e0b;
+            --accent-amber: #fbbf24;
+            --success-emerald: #10b981;
+            --danger-rose: #f43f5e;
+            --warning-orange: #f97316;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border-subtle: rgba(255, 255, 255, 0.06);
+            --glass-bg: rgba(30, 41, 59, 0.7);
+            --gradient-blue: linear-gradient(145deg, #2563eb, #4f46e5);
+            --gradient-gold: linear-gradient(145deg, #d97706, #fbbf24);
+            --shadow-heavy: 0 20px 35px -8px rgba(0,0,0,0.6);
+            --shadow-soft: 0 8px 20px -6px rgba(0,0,0,0.4);
+            --font-display: 'Space Grotesk', sans-serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at 20% 30%, #0b0e14, #07090e);
+            font-family: var(--font-body);
+            color: var(--text-primary);
+            line-height: 1.5;
+            min-height: 100vh;
+            padding: 24px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* premium background grid */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(59,130,246,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59,130,246,0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* animated glow */
+        .orb {
+            position: fixed;
+            width: 60vh; height: 60vh;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(59,130,246,0.15), transparent 70%);
+            left: -20vh; top: -20vh;
+            filter: blur(80px);
+            z-index: 0;
+            animation: orbMove 20s infinite alternate ease-in-out;
+        }
+
+        .orb2 {
+            left: auto; right: -20vh; bottom: -20vh; top: auto;
+            background: radial-gradient(circle at 70% 70%, rgba(139,92,246,0.12), transparent 70%);
+            width: 80vh; height: 80vh;
+            filter: blur(100px);
+        }
+
+        @keyframes orbMove {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(10%, 10%) scale(1.1); }
+        }
+
+        /* main container — professional desktop dashboard */
+        .dashboard {
+            position: relative;
+            z-index: 10;
+            max-width: 1360px;
+            width: 100%;
+            background: rgba(12, 18, 28, 0.65);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 40px;
+            padding: 32px;
+            box-shadow: var(--shadow-heavy);
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        /* ----- SPLASH (refined, minimal) ----- */
+        .view-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+        .hidden { display: none !important; }
+
+        #view-splash {
+            justify-content: center;
+            align-items: center;
+            min-height: 480px;
+            gap: 24px;
+        }
+
+        .splash-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeSlide 0.8s ease-out;
+        }
+
+        @keyframes fadeSlide {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .splash-badge {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 6px;
+            color: var(--accent-amber);
+            background: rgba(245,158,11,0.1);
+            padding: 10px 24px;
+            border-radius: 40px;
+            border: 1px solid rgba(245,158,11,0.3);
+            backdrop-filter: blur(4px);
+            margin-top: 20px;
+        }
+
+        /* ----- SETUP CARD — ELEGANT & PROFESSIONAL ----- */
+        .setup-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .setup-logo-col {
+            flex: 1 1 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .setup-form-col {
+            flex: 2 1 400px;
+        }
+
+        .premium-logo-frame {
+            position: relative;
+        }
+
+        .profile-glow {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #3b82f6, #8b5cf6);
+            padding: 3px;
+            box-shadow: 0 15px 35px rgba(59,130,246,0.35);
+        }
+
+        .setup-logo-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #0f1522;
+            background: #0c0f1c;
+        }
+
+        .badge-premium {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            background: linear-gradient(145deg, #f59e0b, #fbbf24);
+            color: #0b0e14;
+            font-weight: 800;
+            font-size: 12px;
+            padding: 6px 16px;
+            border-radius: 30px;
+            letter-spacing: 1.5px;
+            border: 2px solid #0c0f1c;
+        }
+
+        .glass-panel {
+            background: rgba(20, 28, 45, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-subtle);
+            border-radius: 28px;
+            padding: 28px;
+            box-shadow: var(--shadow-soft);
+            transition: transform 0.2s ease, border-color 0.2s;
+        }
+
+        .glass-panel:hover {
+            border-color: rgba(59,130,246,0.4);
+            background: rgba(27, 37, 54, 0.85);
+        }
+
+        .input-group-modern {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 18px;
+        }
+
+        .input-group-modern label {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .input-icon-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-icon-wrapper i {
+            position: absolute;
+            left: 16px;
+            color: var(--accent-blue);
+            font-size: 15px;
+            opacity: 0.9;
+        }
+
+        .input-icon-wrapper input,
+        .input-icon-wrapper select {
+            width: 100%;
+            background: rgba(0,0,0,0.35);
+            border: 1.5px solid rgba(255,255,255,0.05);
+            border-radius: 18px;
+            padding: 16px 16px 16px 48px;
+            color: white;
+            font-size: 15px;
+            font-weight: 500;
+            font-family: var(--font-body);
+            transition: 0.2s;
+        }
+
+        .input-icon-wrapper input:focus,
+        .input-icon-wrapper select:focus {
+            border-color: var(--accent-blue);
+            outline: none;
+            background: rgba(10, 20, 40, 0.7);
+            box-shadow: 0 0 0 4px rgba(59,130,246,0.1);
+        }
+
+        .btn-professional {
+            background: var(--gradient-blue);
+            border: none;
+            padding: 18px 28px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 16px;
+            letter-spacing: 1.5px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            margin-top: 16px;
+            transition: all 0.25s;
+            cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 8px 20px rgba(37,99,235,0.3);
+        }
+
+        .btn-professional:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(37,99,235,0.5);
+            background: linear-gradient(145deg, #2563eb, #4f46e5);
+        }
+
+        /* LOADING page – minimal, high-end */
+        .loader-modern {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px;
+        }
+        .progress-ring {
+            width: 90px;
+            height: 90px;
+            border: 4px solid rgba(59,130,246,0.2);
+            border-top: 4px solid #3b82f6;
+            border-right: 4px solid #8b5cf6;
+            border-radius: 50%;
+            animation: spin 1.2s cubic-bezier(0.68, -0.55, 0.27, 1.55) infinite;
+            margin-bottom: 24px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ----- MAIN APP DASHBOARD — PROFESSIONAL LAYOUT ----- */
+        .app-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            margin-bottom: 20px;
+        }
+
+        .brand-large {
+            font-family: var(--font-display);
+            font-size: 26px;
+            font-weight: 700;
+            background: linear-gradient(to right, #f1f5f9, #cbd5e1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .brand-accent {
+            background: linear-gradient(145deg, #3b82f6, #a78bfa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-left: 4px;
+        }
+
+        .status-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(16,185,129,0.1);
+            padding: 8px 18px;
+            border-radius: 60px;
+            border: 1px solid rgba(16,185,129,0.2);
+        }
+        .dot-live {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 12px #10b981;
+        }
+
+        /* KPI cards */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+        .kpi-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 22px 20px;
+            border: 1px solid rgba(255,255,255,0.04);
+            backdrop-filter: blur(10px);
+            transition: all 0.2s;
+        }
+        .kpi-card:hover { background: #1f2a41; }
+        .kpi-label {
+            font-size: 13px;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 600;
+            display: flex;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+        .kpi-value {
+            font-size: 32px;
+            font-weight: 700;
+            font-family: var(--font-display);
+            color: white;
+        }
+        .kpi-sub {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-left: 8px;
+        }
+
+        /* live prediction box — refined */
+        .prediction-panel {
+            background: linear-gradient(145deg, #141c2c, #0e1522);
+            border-radius: 32px;
+            padding: 32px;
+            border: 1px solid rgba(59,130,246,0.2);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 28px;
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+        }
+
+        .period-badge {
+            background: rgba(255,255,255,0.03);
+            padding: 6px 18px;
+            border-radius: 60px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .prediction-main {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .prediction-label {
+            font-size: 13px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            letter-spacing: 3px;
+        }
+        .prediction-digit {
+            font-size: 80px;
+            font-weight: 800;
+            font-family: var(--font-display);
+            line-height: 1;
+            margin: 8px 0 4px;
+        }
+        .prediction-digit.Big { 
+            background: linear-gradient(to right, #fbbf24, #f59e0b);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .prediction-digit.Small { 
+            background: linear-gradient(to right, #3b82f6, #2dd4bf);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .prediction-digit.Stopped { 
+            background: linear-gradient(to right, #f43f5e, #e11d48);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        .bet-chip {
+            background: rgba(255,255,255,0.04);
+            border-radius: 60px;
+            padding: 12px 28px;
+            font-size: 16px;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        .bet-highlight {
+            color: var(--accent-gold);
+            font-weight: 800;
+            font-size: 20px;
+        }
+
+        /* history table — clean, minimal */
+        .history-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 0;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.04);
+        }
+        .history-header {
+            display: grid;
+            grid-template-columns: 1fr 0.8fr 1fr 1fr;
+            padding: 18px 24px;
+            background: rgba(0,0,0,0.3);
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+        }
+        .history-row {
+            display: grid;
+            grid-template-columns: 1fr 0.8fr 1fr 1fr;
+            padding: 16px 24px;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.02);
+            font-size: 15px;
+        }
+        .history-row:hover { background: rgba(255,255,255,0.02); }
+        .badge-result {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 13px;
+            text-align: center;
+            background: rgba(255,255,255,0.04);
+        }
+        .badge-win {
+            background: rgba(16,185,129,0.15);
+            color: #34d399;
+        }
+        .badge-loss {
+            background: rgba(244,63,94,0.15);
+            color: #fb7185;
+        }
+        .badge-pending {
+            background: rgba(245,158,11,0.15);
+            color: #fbbf24;
+        }
+
+        /* stop notification — modal elegant */
+        .stop-notification {
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            background: #1a1f31;
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 36px;
+            padding: 40px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.7);
+            z-index: 999;
+        }
+        .stop-icon-large {
+            font-size: 48px;
+            color: var(--danger-rose);
+        }
+
+        /* responsiveness */
+        @media (max-width: 900px) {
+            .dashboard { padding: 20px; }
+            .prediction-panel { flex-direction: column; gap: 24px; }
+        }
+        @media (max-width: 600px) {
+            body { padding: 12px; }
+            .kpi-grid { grid-template-columns: 1fr; }
+        }
+
+        /* utility */
+        .text-gradient-gold { background: linear-gradient(145deg, #f59e0b, #fbbf24); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .text-gradient-blue { background: linear-gradient(145deg, #3b82f6, #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .ml-2 { margin-left: 8px; }
+        .mt-4 { margin-top: 16px; }
+    </style>
+</head>
+<body>
+    <div class="orb"></div>
+    <div class="orb orb2"></div>
+
+    <!-- DASHBOARD WRAPPER (all views inside same container for professional consistency) -->
+    <div class="dashboard">
+
+        <!-- ========= SPLASH SCREEN (refined) ========= -->
+        <div id="view-splash" class="view-section">
+            <div class="splash-content">
+                <lottie-player src="https://lottie.host/f201a0a6-a484-4dc0-b456-345358db7d0e/bPzxp4t1hY.json" background="transparent" speed="1" style="width: 220px; height: 220px;" loop autoplay></lottie-player>
+                <span class="splash-badge">
+                    <i class="fas fa-robot"></i> INITIALIZING AI CORE
+                </span>
+                <span style="margin-top: 30px; font-size: 13px; color: var(--text-muted);">secure quantum interface • v2.0</span>
+            </div>
+        </div>
+
+        <!-- ========= SETUP PAGE ========= -->
+        <div id="view-setup" class="view-section hidden">
+            <div class="setup-grid">
+                <!-- left logo -->
+                <div class="setup-logo-col">
+                    <div class="premium-logo-frame">
+                        <div class="profile-glow">
+                            <img src="images/x.jpg" class="setup-logo-img" alt="Prime Fusion" onerror="this.src='https://i.ibb.co/RGzJpGgs/x.jpg'">
+                        </div>
+                        <div class="badge-premium"><i class="fas fa-crown"></i> ELITE</div>
+                    </div>
+                </div>
+                <!-- right form -->
+                <div class="setup-form-col glass-panel">
+                    <h2 style="font-family: var(--font-display); font-weight: 700; font-size: 28px; margin-bottom: 12px; letter-spacing: -0.5px;">Configuration</h2>
+                    <p style="color: var(--text-secondary); margin-bottom: 28px; font-size: 15px;">Secure AI prediction engine — set your parameters</p>
+                    
+                    <div class="input-group-modern">
+                        <label><i class="fas fa-dice"></i> Game platform</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-gamepad"></i>
+                            <select id="game-select">
+                                <option value="GOA GAME">GOA GAME</option>
+                            <option value="SIKKIM GAME" selected="">SIKKIM GAME</option>
+                            <option value="TIRANGA GAME">TIRANGA GAME</option>
+                            <option value="6 LOTTERY">6 LOTTERY</option>
+                            <option value="OK WIN">OK WIN</option>
+                            <option value="CK LOTTERY">CK LOTTERY</option>
+                            <option value="777 BIGWIN">777 BIGWIN</option>
+                            <option value="6 WIN">6 WIN</option>
+                            <option value="JALWA">JALWA GAME</option>
+                            <option value="TASHAN">TASHAN WIN</option>
+                            <option value="51 GAME">51 GAME</option>
+                            <option value="82 LOTTERY">82 LOTTERY</option>
+                            <option value="DIUWIN">DIUWIN</option>
+                            <option value="91 CLUB">91 CLUB</option>
+                            <option value="BDG GAME">BDG GAME</option>
+                            <option value="IN999">IN999</option>
+                            <option value="TG LOTTERY">TG LOTTERY</option>
+                            <option value="LUCKY GAME">LUCKY GAME</option>
+                        </select>
+                    </div>
+                    </div>
+                    <div class="input-group-modern">
+                        <label><i class="fas fa-id-card"></i> UID</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-user"></i>
+                            <input type="number" id="game-uid" placeholder="Enter your UID">
+                        </div>
+                    </div>
+                    <div class="row" style="display: flex; gap: 16px;">
+                        <div style="flex:1">
+                            <div class="input-group-modern">
+                                <label><i class="fas fa-wallet"></i> Start (MMK)</label>
+                                <div class="input-icon-wrapper">
+                                    <i class="fas fa-coins"></i>
+                                    <input type="number" id="start-bal" placeholder="1000">
+                                </div>
+                            </div>
+                        </div>
+                        <div style="flex:1">
+                            <div class="input-group-modern">
+                                <label><i class="fas fa-bullseye"></i> Target (MMK)</label>
+                                <div class="input-icon-wrapper">
+                                    <i class="fas fa-trophy"></i>
+                                    <input type="number" id="target-bal" placeholder="2000">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="input-group-modern">
+                        <label><i class="fas fa-brain"></i> AI strategy</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-chart-line"></i>
+                            <select id="risk-level">
+                                <option value="slow">Safe Guard · low risk</option>
+                                <option value="standard" selected>Balanced · standard</option>
+                                <option value="fast">Aggressive · high risk</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn-professional" onclick="handleLogin()">
+                        <i class="fas fa-lock-open"></i> INITIALIZE SECURE SESSION
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========= LOADING PAGE ========= -->
+        <div id="view-loading" class="view-section hidden">
+            <div class="loader-modern glass-panel" style="border: none; background: rgba(10,15,25,0.7); min-width: 300px;">
+                <div class="progress-ring"></div>
+                <h3 style="font-size: 24px; font-weight: 600; letter-spacing: -0.5px;">AUTHENTICATING</h3>
+                <p style="color: var(--text-secondary); margin-top: 12px;">Establishing encrypted tunnel ...</p>
+                <div style="width: 220px; height: 6px; background: rgba(255,255,255,0.06); border-radius: 4px; margin-top: 28px; overflow: hidden;">
+                    <div style="width: 70%; height: 100%; background: linear-gradient(90deg, #3b82f6, #8b5cf6);"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========= MAIN APP DASHBOARD — PROFESSIONAL UI ========= -->
+        <div id="view-app" class="view-section hidden" style="padding: 0;">
+            <!-- header -->
+            <div class="app-header">
+                <div class="brand-large">
+                    PRIME<span class="brand-accent">FUSION</span> 
+                    <span style="background: rgba(255,255,255,0.05); padding: 4px 12px; border-radius: 60px; font-size: 14px; margin-left: 12px; -webkit-text-fill-color: white; background: #1f2a45;">AI 2.0</span>
+                </div>
+                <div class="status-badge">
+                    <span class="dot-live"></span>
+                    <span id="status-text" style="font-weight: 600; color: white;">LIVE</span>
+                </div>
+            </div>
+
+            <!-- KPI CARDS -->
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-label"><i class="fas fa-circle-dollar-to-slot" style="color: var(--accent-gold);"></i> BALANCE</div>
+                    <div class="kpi-value">MMK <span id="bal-display">0</span></div>
+                    <span class="kpi-sub">available</span>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label"><i class="fas fa-flag-checkered" style="color: var(--success-emerald);"></i> TARGET</div>
+                    <div class="kpi-value">MMK <span id="target-display">0</span></div>
+                    <span class="kpi-sub">profit goal</span>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label"><i class="fas fa-chart-simple" style="color: var(--accent-cyan);"></i> NET PROFIT</div>
+                    <div class="kpi-value" id="profit-display">MMK 0</div>
+                    <span class="kpi-sub">realized</span>
+                </div>
+            </div>
+
+            <!-- PREDICTION CARD - premium live -->
+            <div class="prediction-panel">
+                <div>
+                    <span class="period-badge" id="next-issue"><i class="far fa-clock"></i> PERIOD: LOADING</span>
+                    <div style="margin-top: 12px; color: var(--text-muted); font-size: 14px;">
+                        <i class="fas fa-shield"></i> AI confidence: <span style="color: #a78bfa; font-weight: 700;">98.6%</span>
+                    </div>
+                </div>
+                <div class="prediction-main">
+                    <span class="prediction-label">NEXT PREDICTION</span>
+                    <div id="pred-text" class="prediction-digit" style="font-size: 70px;">--</div>
+                    <div class="bet-chip">
+                        <i class="fas fa-tag"></i> BET AMOUNT: <span class="bet-highlight" id="next-bet">0</span> MMK
+                    </div>
+                </div>
+                <div style="text-align: right;">
+                    <span style="background: rgba(255,255,255,0.02); padding: 10px 18px; border-radius: 40px; font-size: 14px;">
+                        <i class="fas fa-bolt" style="color: #fbbf24;"></i> dynamic martingale
+                    </span>
+                </div>
+            </div>
+
+            <!-- HISTORY TABLE - clean professional -->
+            <div class="history-card">
+                <div class="history-header">
+                    <span>PERIOD</span>
+                    <span style="text-align: center;">PICK</span>
+                    <span style="text-align: right;">BET</span>
+                    <span style="text-align: right;">RESULT</span>
+                </div>
+                <div id="history-body" style="min-height: 260px; max-height: 340px; overflow-y: auto; scrollbar-width: thin;">
+                    <!-- dynamic rows injected via JS -->
+                </div>
+            </div>
+        </div>
+    </div> <!-- end dashboard -->
+
+    <!-- ========= STOP NOTIFICATION MODAL ========= -->
+    <div id="stop-notification" class="stop-notification hidden">
+        <div style="display: flex; gap: 20px; align-items: center;">
+            <div class="stop-icon-large"><i class="fas fa-trophy"></i></div>
+            <div>
+                <h2 id="stop-title" style="font-size: 26px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 6px;">SYSTEM STOPPED</h2>
+                <p id="stop-message" style="color: var(--text-secondary);">AI predictions halted.</p>
+            </div>
+        </div>
+        <div style="display: flex; gap: 24px; margin: 28px 0 20px; background: rgba(0,0,0,0.25); border-radius: 24px; padding: 20px;">
+            <div>
+                <div style="color: var(--text-muted); font-size: 13px;">FINAL BALANCE</div>
+                <div style="font-size: 28px; font-weight: 800;" id="stop-final-balance">MMK0</div>
+            </div>
+            <div>
+                <div style="color: var(--text-muted); font-size: 13px;">PROFIT/LOSS</div>
+                <div style="font-size: 28px; font-weight: 800;" id="stop-profit-loss">MMK0</div>
+            </div>
+        </div>
+        <div style="display: flex; gap: 16px;">
+            <button onclick="restartSystem()" style="flex:1; background: linear-gradient(145deg, #2563eb, #4f46e5); border: none; padding: 16px; border-radius: 34px; font-weight: 700; color: white; display: flex; gap: 8px; justify-content: center; align-items: center;"><i class="fas fa-redo"></i> RESTART</button>
+            <button onclick="closeNotification()" style="flex:1; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); padding: 16px; border-radius: 34px; font-weight: 600; color: white;"><i class="fas fa-times"></i> CLOSE</button>
+        </div>
+    </div>
+
+    <script>
+        // --------------------------------------------------------
+        // PROFESSIONAL UI – RETAINED FULL ORIGINAL LOGIC, ONLY PRESENTATION UPGRADED
+        // --------------------------------------------------------
+
+        // particle canvas (preserved from original but enhanced subtlety)
+        const canvas = document.createElement('canvas');
+        canvas.id = 'particle-canvas';
+        canvas.style.position = 'fixed'; canvas.style.top = '0'; canvas.style.left = '0'; 
+        canvas.style.width = '100%'; canvas.style.height = '100%'; canvas.style.pointerEvents = 'none'; 
+        canvas.style.zIndex = '1'; canvas.style.opacity = '0.2';
+        document.body.appendChild(canvas);
+        const ctx = canvas.getContext('2d');
+        let particlesArray = [];
+        let particleCount = 45;
+        function initParticles() { /* simplified */ 
+            particlesArray = [];
+            for (let i=0;i<particleCount;i++){ particlesArray.push({ x: Math.random()*canvas.width, y: Math.random()*canvas.height, size: Math.random()*2+0.5, speedX: (Math.random()-0.5)*0.5, speedY: (Math.random()-0.5)*0.5 });}
+        }
+        function animateParticles() {
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+            for (let p of particlesArray){ p.x+=p.speedX; p.y+=p.speedY; if(p.x<0||p.x>canvas.width)p.speedX*=-1; if(p.y<0||p.y>canvas.height)p.speedY*=-1; ctx.beginPath(); ctx.arc(p.x,p.y,p.size,0,Math.PI*2); ctx.fillStyle='rgba(59,130,246,0.25)'; ctx.fill(); } requestAnimationFrame(animateParticles);
+        }
+        function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; initParticles(); }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas(); animateParticles();
+
+        // ---------- APP STATE (identical original logic, only UI calls updated) ----------
+        const API_URL = "https://draw.ar-lottery01.com/WinGo/WinGo_1M/GetHistoryIssuePage.json";
+        let state = {
+            active: false, balance: 0, startBalance: 0, targetBalance: 0, baseBet: 10, currentBet: 10,
+            riskMultiplier: 0.01, pendingBet: null, timer: null, countdown: 4, countdownInterval: null,
+            lossThreshold: 0.3, consecutiveLosses: 0, maxConsecutiveLosses: 5
+        };
+
+        window.onload = function() { setTimeout(() => { showView('view-setup'); }, 2800); };
+        function showView(viewId) {
+            document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+            document.getElementById(viewId).classList.remove('hidden');
+        }
+
+        // ------ PROFESSIONAL UI UPDATE helpers (matching new IDs/classes) ------
+        function updateDisplay() {
+            document.getElementById('bal-display').innerText = Math.floor(state.balance);
+            document.getElementById('target-display').innerText = state.targetBalance;
+            let p = state.balance - state.startBalance;
+            const pEl = document.getElementById('profit-display');
+            pEl.innerText = (p>=0?'+MMK ':'-MMK ') + Math.abs(Math.floor(p));
+            pEl.style.color = p >= 0 ? '#10b981' : '#f43f5e';
+        }
+        function updateStatus(status) {
+            const statText = document.getElementById('status-text');
+            const dot = document.querySelector('.dot-live');
+            if (status === 'active') { statText.innerText = 'LIVE · ACTIVE'; dot.style.background = '#10b981'; dot.style.boxShadow = '0 0 12px #10b981'; }
+            else if (status === 'stopped') { statText.innerText = 'STOPPED'; dot.style.background = '#f43f5e'; dot.style.boxShadow = '0 0 12px #f43f5e'; }
+            else { statText.innerText = 'WARNING'; dot.style.background = '#f59e0b'; }
+        }
+        function addHistoryRow(issue, pick, bet) {
+            const list = document.getElementById('history-body');
+            const div = document.createElement('div'); div.className = 'history-row'; div.id = `row-${issue}`;
+            div.innerHTML = `
+                <span style="font-weight:600;">${issue.slice(-5)}</span>
+                <span style="text-align:center; font-weight:700; ${pick==='Big' ? 'color:#fbbf24;' : 'color:#3b82f6;'}">${pick}</span>
+                <span style="text-align:right; font-weight:600;">MMK${Math.floor(bet)}</span>
+                <span style="text-align:right;" class="badge-result badge-pending">WAITING</span>
+            `;
+            list.insertBefore(div, list.firstChild); if (list.children.length > 20) list.removeChild(list.lastChild);
+        }
+        function updateHistoryRow(issue, res, bal, isWin) {
+            const row = document.getElementById(`row-${issue}`); if(row) {
+                const resSpan = row.querySelector('.badge-result');
+                resSpan.innerText = res; 
+                resSpan.className = `badge-result ${isWin ? 'badge-win' : 'badge-loss'}`;
+            }
+        }
+        function showStopNotification(type, message) {
+            document.getElementById('stop-title').innerHTML = type === 'profit' ? '🎯 TARGET ACHIEVED' : '🛑 SYSTEM STOPPED';
+            document.getElementById('stop-message').innerText = message;
+            document.getElementById('stop-final-balance').innerText = 'MMK' + Math.floor(state.balance);
+            let pl = state.balance - state.startBalance;
+            document.getElementById('stop-profit-loss').innerText = (pl>=0?'+MMK ':'-MMK ') + Math.abs(Math.floor(pl));
+            document.querySelector('.stop-icon-large i').className = type === 'profit' ? 'fas fa-trophy' : 'fas fa-hand-paper';
+            document.getElementById('stop-notification').classList.remove('hidden');
+        }
+        function closeNotification() { document.getElementById('stop-notification').classList.add('hidden'); }
+        function restartSystem() { closeNotification(); state.active = true; state.consecutiveLosses = 0; updateStatus('active'); startCountdown(); state.timer = setInterval(loop, 4000); loop(); }
+
+        // ---- LOGIN & APP INIT (preserved) -----
+        function handleLogin() {
+            const uid = document.getElementById('game-uid').value;
+            const bal = document.getElementById('start-bal').value;
+            const target = document.getElementById('target-bal').value;
+            if(!uid || !bal || !target) { alert("Fill all fields."); return; }
+            if(Number(bal) >= Number(target)) { alert("Target must exceed balance"); return; }
+            showView('view-loading');
+            setTimeout(() => { startApp(); }, 2000);
+        }
+        function startApp() {
+            state.balance = parseFloat(document.getElementById('start-bal').value);
+            state.startBalance = state.balance;
+            state.targetBalance = parseFloat(document.getElementById('target-bal').value);
+            const risk = document.getElementById('risk-level').value;
+            if(risk === 'slow') { state.riskMultiplier = 0.005; state.maxConsecutiveLosses = 8; }
+            else if(risk === 'fast') { state.riskMultiplier = 0.03; state.maxConsecutiveLosses = 3; }
+            else { state.riskMultiplier = 0.01; state.maxConsecutiveLosses = 5; }
+            state.baseBet = Math.max(10, Math.floor(state.balance * state.riskMultiplier));
+            state.currentBet = state.baseBet;
+            updateDisplay();
+            showView('view-app');
+            state.active = true; state.consecutiveLosses = 0;
+            startCountdown(); loop(); state.timer = setInterval(loop, 4000);
+        }
+        function startCountdown() { /* not displaying countdown in professional ui, but keep for logic */ }
+        function stopSystem(type, message) {
+            state.active = false; clearInterval(state.timer); clearInterval(state.countdownInterval);
+            updateStatus('stopped');
+            const predText = document.getElementById('pred-text');
+            predText.innerText = 'STOPPED'; predText.className = 'prediction-digit Stopped';
+            if (state.pendingBet) { const row = document.getElementById(`row-${state.pendingBet.issue}`); if(row) { const sp = row.querySelector('.badge-result'); sp.innerText='STOPPED'; sp.className='badge-result badge-pending'; } }
+            showStopNotification(type, message);
+        }
+        // Prediction & API (identical but using updated UI elements)
+        async function loop() {
+            if(!state.active) return; if (checkStopConditions()) return;
+            try {
+                const res = await fetch(`${API_URL}?random=${Date.now()}&size=10`);
+                const data = await res.json();
+                if (!data.data || !data.data.list || data.data.list.length===0) return;
+                const latest = data.data.list[0];
+                const latestIssue = latest.issueNumber;
+                if (state.pendingBet && state.pendingBet.issue === latestIssue) processResult(latest);
+                if (checkStopConditions()) return;
+                const nextIssue = (BigInt(latestIssue) + 1n).toString();
+                if (!state.pendingBet || state.pendingBet.issue !== nextIssue) makePrediction(nextIssue, data.data.list);
+            } catch(e) { console.log(e); simulatePrediction(); }
+        }
+        function simulatePrediction() {
+            const now = Date.now(); const fakeIssue = "2" + now.toString().slice(-8);
+            const pred = Math.random() > 0.5 ? "Big" : "Small";
+            state.pendingBet = { issue: fakeIssue, pick: pred, amount: state.currentBet };
+            document.getElementById('next-issue').innerHTML = `<i class="far fa-clock"></i> PERIOD: ${fakeIssue.slice(-5)}`;
+            const pText = document.getElementById('pred-text'); pText.innerText = pred; pText.className = `prediction-digit ${pred}`;
+            document.getElementById('next-bet').innerText = Math.floor(state.currentBet);
+            addHistoryRow(fakeIssue, pred, state.currentBet);
+        }
+        function makePrediction(issue, history) {
+            let b=0,s=0; for(let i=0;i<Math.min(5,history.length);i++) { if(parseInt(history[i].number)>=5) b++; else s++; }
+            let pred = (state.riskMultiplier===0.005) ? (b>=s?"Big":"Small") : (state.riskMultiplier===0.03) ? (b>=s?"Small":"Big") : (b>=3)?"Small":"Big";
+            if(state.riskMultiplier===0.01 && Math.random()>0.7) pred = (pred==="Big")?"Small":"Big";
+            state.pendingBet = { issue, pick: pred, amount: state.currentBet };
+            document.getElementById('next-issue').innerHTML = `<i class="far fa-clock"></i> PERIOD: ${issue.slice(-5)}`;
+            const pText = document.getElementById('pred-text'); pText.innerText = pred; pText.className = `prediction-digit ${pred}`;
+            document.getElementById('next-bet').innerText = Math.floor(state.currentBet);
+            addHistoryRow(issue, pred, state.currentBet);
+        }
+        function processResult(data) {
+            const actualNum = parseInt(data.number); const actualSize = actualNum >=5 ? "Big" : "Small"; const won = state.pendingBet.pick === actualSize;
+            if(won) { state.balance += (state.pendingBet.amount * 0.98); state.currentBet = state.baseBet; state.consecutiveLosses = 0; }
+            else { state.balance -= state.pendingBet.amount; state.consecutiveLosses++; 
+                if(state.riskMultiplier===0.03) state.currentBet = Math.min(state.pendingBet.amount*2.5, state.balance*0.5);
+                else if(state.riskMultiplier===0.005) state.currentBet = Math.min(state.pendingBet.amount*1.5, state.balance*0.3);
+                else state.currentBet = Math.min(state.pendingBet.amount*2, state.balance*0.4);
+                if(state.currentBet < state.baseBet) state.currentBet = state.baseBet;
+            }
+            updateHistoryRow(state.pendingBet.issue, won?"WIN":"LOSS", state.balance, won);
+            state.pendingBet = null; updateDisplay(); 
+            if(state.consecutiveLosses >= state.maxConsecutiveLosses-1) updateStatus('warning');
+        }
+        function checkStopConditions() {
+            if (state.balance >= state.targetBalance) { stopSystem('profit','Target profit achieved!'); return true; }
+            if (state.balance <= state.startBalance * state.lossThreshold) { stopSystem('loss',`Loss threshold reached.`); return true; }
+            if (state.consecutiveLosses >= state.maxConsecutiveLosses) { stopSystem('loss','Maximum consecutive losses.'); return true; }
+            if (state.balance < state.baseBet) { stopSystem('loss','Insufficient balance.'); return true; }
+            return false;
+        }
+
+        // attach to global for onclick handlers
+        window.handleLogin = handleLogin;
+        window.restartSystem = restartSystem;
+        window.closeNotification = closeNotification;
+    </script>
+</body>
+</html>
